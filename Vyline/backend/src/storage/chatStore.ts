@@ -286,12 +286,23 @@ function withLatestStoredPreview(accountId: string, chat: StoredChat): StoredCha
   const db = memory.get(accountId);
   const latest =
     dirty.has(accountId) && db
-      ? Object.values(db.messages[chat.mid] ?? {})
-          .filter((message) => !isStoredMessageDeleted(accountId, chat.mid, message.id))
-          .sort(compareMessagesNewestFirst)[0]
+      ? latestNonDeletedCachedMessage(db, accountId, chat.mid)
       : readLatestStoredMessage(accountId, chat.mid);
   if (!latest) return chat;
   return fillPreviewFromStoredMessage(chat, latest);
+}
+
+/** dirty 時のメモリキャッシュから最新の非削除メッセージを取る。tombstone は1クエリでまとめて取得する（1件ずつの isStoredMessageDeleted 呼び出しは、キャッシュ件数分のクエリになる）。 */
+function latestNonDeletedCachedMessage(
+  db: ChatDb,
+  accountId: string,
+  chatMid: string,
+): StoredMessage | undefined {
+  const cached = db.messages[chatMid] ?? {};
+  const tombstoned = getDeletedMessageIds(accountId, chatMid, Object.keys(cached));
+  return Object.values(cached)
+    .filter((message) => !tombstoned.has(message.id))
+    .sort(compareMessagesNewestFirst)[0];
 }
 
 /**
@@ -329,9 +340,7 @@ function withoutDeletedPreview(accountId: string, chat: StoredChat): StoredChat 
   const db = memory.get(accountId);
   const latest =
     dirty.has(accountId) && db
-      ? Object.values(db.messages[chat.mid] ?? {})
-          .filter((message) => !isStoredMessageDeleted(accountId, chat.mid, message.id))
-          .sort(compareMessagesNewestFirst)[0]
+      ? latestNonDeletedCachedMessage(db, accountId, chat.mid)
       : readLatestStoredMessage(accountId, chat.mid);
   const updated = { ...chat, hasMessages: Boolean(latest) };
   updated.lastMessageId = undefined;
@@ -1566,8 +1575,9 @@ export async function searchStoredMessages(
     ids = rows.slice(0, MESSAGE_SEARCH_RESULT_LIMIT).map((row) => row.message_id);
   }
 
+  const tombstoned = getDeletedMessageIds(accountId, chatMid, ids);
   const messages = readStoredMessagesByIds(accountId, chatMid, ids)
-    .filter((message) => !isStoredMessageDeleted(accountId, chatMid, message.id))
+    .filter((message) => !tombstoned.has(message.id))
     .map((message) => storedMessageToMessage(message, chatMid));
   return { messages, truncated };
 }
@@ -2051,9 +2061,15 @@ export async function mergeImportedChatDb(
   const filtered: ChatDbRecords = { chats: incoming.chats, messages: {} };
   let deletedCount = 0;
   for (const [mid, messages] of Object.entries(incoming.messages ?? {})) {
+    const entries = Object.entries(messages);
+    const tombstoned = getDeletedMessageIds(
+      accountId,
+      mid,
+      entries.map(([, message]) => message.id),
+    );
     filtered.messages[mid] = Object.fromEntries(
-      Object.entries(messages).filter(([, message]) => {
-        if (!isStoredMessageDeleted(accountId, mid, message.id)) return true;
+      entries.filter(([, message]) => {
+        if (!tombstoned.has(message.id)) return true;
         deletedCount++;
         return false;
       }),
