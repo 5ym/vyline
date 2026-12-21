@@ -1858,12 +1858,24 @@ export async function importChatDb(
   let chatCount = 0;
   let messageCount = 0;
   const importedChatMids = new Set(Object.keys(data.messages ?? {}));
+  // tombstone 判定も書き込みもチャット単位にまとめる。1件ずつ writeStoredMessage
+  // を呼ぶと、件数分の loadMessageBatch（5クエリ）と FTS メンテナンスが走る。
+  const writable: Record<string, StoredMessage[]> = {};
   for (const [chatMid, messages] of Object.entries(data.messages ?? {})) {
-    for (const message of Object.values(messages)) {
-      if (isStoredMessageDeleted(accountId, chatMid, message.id)) continue;
+    const values = Object.values(messages);
+    const tombstoned = getDeletedMessageIds(
+      accountId,
+      chatMid,
+      values.map((message) => message.id),
+    );
+    const kept: StoredMessage[] = [];
+    for (const message of values) {
+      if (tombstoned.has(message.id)) continue;
       applyLocalReadWatermark({ [message.id]: message }, meta.localReadUpTo?.[chatMid]?.messageId);
+      kept.push(message);
       messageCount++;
     }
+    if (kept.length) writable[chatMid] = kept;
   }
 
   sqlite
@@ -1872,9 +1884,8 @@ export async function importChatDb(
         writeStoredChat(accountId, withoutDeletedPreview(accountId, chat));
         chatCount++;
       }
-      for (const [chatMid, messages] of Object.entries(data.messages ?? {})) {
-        for (const message of Object.values(messages))
-          writeStoredMessage(accountId, chatMid, message);
+      for (const [chatMid, messages] of Object.entries(writable)) {
+        writeStoredMessages(accountId, chatMid, messages);
       }
       for (const chatMid of importedChatMids) {
         const latest = readLatestStoredMessage(accountId, chatMid);
