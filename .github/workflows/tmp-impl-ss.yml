@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { old: 205cd99b6e84dc1ae1d32f0dca8c2e14e6c5bfb8, new: b35ad66e7b7631dd855bd620608443b5aebca7be, files: src/backend/api/accountSettings.test.ts src/desktop/src/lib/store.preferences.test.ts }
-          - { old: 6943a140b6c16815ccf3550a2a6250641e4c486d, new: c7f0aee2d81cf2a17d4d6d12cbd12f0bde48a42e, files: src/desktop/src/lib/createStore.test.ts }
+          - { old: 205cd99b6e84dc1ae1d32f0dca8c2e14e6c5bfb8, new: 8765a4716d6a4fb65fd17e7c567d1f59ccd0becf, files: src/backend/api/accountSettings.test.ts src/desktop/src/lib/store.preferences.test.ts }
+          - { old: 6943a140b6c16815ccf3550a2a6250641e4c486d, new: 3f29cb3f3f86371be404c703b1e52eeefebabcba, files: src/desktop/src/lib/createStore.test.ts }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        new: [b35ad66e7b7631dd855bd620608443b5aebca7be, c7f0aee2d81cf2a17d4d6d12cbd12f0bde48a42e, 205cd99b6e84dc1ae1d32f0dca8c2e14e6c5bfb8]
+        new: [8765a4716d6a4fb65fd17e7c567d1f59ccd0becf, 3f29cb3f3f86371be404c703b1e52eeefebabcba, 205cd99b6e84dc1ae1d32f0dca8c2e14e6c5bfb8]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sha: [b35ad66e7b7631dd855bd620608443b5aebca7be, c7f0aee2d81cf2a17d4d6d12cbd12f0bde48a42e, main]
+        sha: [8765a4716d6a4fb65fd17e7c567d1f59ccd0becf, 3f29cb3f3f86371be404c703b1e52eeefebabcba, 0937fafd94c781b37f5d9c186d9fa8ae67a37f78]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +53,7 @@ jobs:
       - run: |
           bun install --frozen-lockfile
           run() { echo "== $*"; "$@" > out.log 2>&1; r=$?; grep -vE '^\{' out.log | tail -$n; echo "== exit $r: $*"; }
-          set +e
+          set +e; unset GITHUB_REF GITHUB_REF_NAME GITHUB_REF_TYPE
           n=12
           run bun audit
           if grep -q '"db:generate"' package.json; then run bun run db:generate; git status --short; fi

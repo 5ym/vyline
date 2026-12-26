@@ -57,7 +57,7 @@ let n = 0;
 /** トークを開いて 1 通受け取り、その間に送った既読の数を返す。 */
 async function talk(p: Page) {
   const before = await v.readCount();
-  await row(p).click();
+  await row(p).first().click();
   await expect(p.locator("[data-pattern]").getByText("はじめまして")).toBeVisible();
   await p.waitForTimeout(2000);
   const opened = (await v.readCount()) - before;
