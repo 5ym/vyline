@@ -130,6 +130,7 @@ const FIRST_REVISION = 1_000;
 const messages: Json[] = [];
 const operations: Json[] = [];
 const sentTexts: string[] = [];
+const readMessageIds: string[] = [];
 let nextMessageId = 600_000_000_000_000_001n;
 
 function addMessage(message: Json): Json {
@@ -226,6 +227,9 @@ const methods: Record<string, (args: Json) => unknown> = {
     sentTexts.push(text);
     return addMessage({ from: ME, to: message.to, chunks: message.chunks });
   },
+  sendChatChecked: (args) => {
+    readMessageIds.push(String(args.lastMessageId));
+  },
 };
 
 /** 番号つきの引数を、LINE の構造体定義に沿って名前つきへ直す。 */
@@ -246,8 +250,9 @@ async function rpc(request: Request): Promise<Response> {
   const { data, _info } = readThrift(body, protocol);
   const name = _info.fname;
   const method = methods[name];
+  const success = await method?.(decode(`${name}_args`, data));
   const result: NestedArray = method
-    ? encode(`${name}_result`, { success: await method(decode(`${name}_args`, data)) })
+    ? encode(`${name}_result`, success === undefined ? {} : { success })
     : [[12, 1, encode("TalkException", { code: 0, reason: `fake LINE has no ${name}` })]];
   return new Response(new Uint8Array(writeThrift(result, name, protocol)));
 }
@@ -265,6 +270,7 @@ Bun.serve({
       return new Response();
     }
     if (pathname === "/__fake/sent") return Response.json(sentTexts);
+    if (pathname === "/__fake/read") return Response.json(readMessageIds);
     try {
       return await rpc(request);
     } catch (error) {
