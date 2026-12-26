@@ -249,9 +249,8 @@ async function rpc(request: Request): Promise<Response> {
   const protocol = body[0] === 0x82 ? Protocols[4] : Protocols[3];
   const { data, _info } = readThrift(body, protocol);
   const name = _info.fname;
-  const method = methods[name];
-  const success = await method?.(decode(`${name}_args`, data));
-  const result: NestedArray = method
+  const success = await methods[name]?.(decode(`${name}_args`, data));
+  const result: NestedArray = name in methods
     ? encode(`${name}_result`, success === undefined ? {} : { success })
     : [[12, 1, encode("TalkException", { code: 0, reason: `fake LINE has no ${name}` })]];
   return new Response(new Uint8Array(writeThrift(result, name, protocol)));
