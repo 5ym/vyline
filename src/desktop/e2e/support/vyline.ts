@@ -8,7 +8,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const backend = join(here, "../../../backend/index.ts");
+const newBackend = join(here, "../../../backend/index.ts");
+let backend = newBackend;
 
 // 手元の設定で本番のデータや認証につながないよう、VYLINE_* は引き継がない
 const baseEnv = Object.fromEntries(
@@ -45,7 +46,8 @@ async function stop(child: ChildProcess): Promise<void> {
   while (child.exitCode === null && child.signalCode === null) await sleep(20);
 }
 
-export async function startVyline() {
+export async function startVyline(version: "old" | "new" = "new") {
+  backend = version === "old" ? process.env.OLD_BACKEND! : newBackend;
   const dir = mkdtempSync(join(tmpdir(), "vyline-e2e-"));
   const [linePort, port] = [await freePort(), await freePort()];
   const lineUrl = `http://127.0.0.1:${linePort}`;
@@ -89,6 +91,11 @@ export async function startVyline() {
 
   return {
     url,
+    async swap(version: "old" | "new") {
+      await stop(server);
+      backend = version === "old" ? process.env.OLD_BACKEND! : newBackend;
+      server = await startBackend();
+    },
     async restart() {
       await stop(server);
       server = await startBackend();
