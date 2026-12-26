@@ -154,7 +154,7 @@ V3 login で取得した refresh token と refresh 基準時刻は protocol stor
 refresh response に新しい refresh token が含まれる場合は古い値を置き換える。これにより refresh-token rotation に追従する。
 同時 refresh は 1 本へまとめ、同一セッションで refresh RPC を重複させない。
 
-詳細: [LINE token lifecycle in Vyline](./analysis/token-lifecycle.md)
+詳細: [LINE token lifecycle in Vyline](../docs-internal/analysis/token-lifecycle.md)
 
 > **同時ログイン**: Vyline 既定は `IOSIPAD`（`VYLINE_DEVICE`）。  
 > `DESKTOPWIN` のままだと公式 LINE Desktop Windows と同じスロットを占有し、互いにキックする。  

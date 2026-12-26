@@ -46,7 +46,7 @@ Vyline はログインセッションの `accountId` と、設定・引継ぎ・
 
 旧 `data/tokens.json` は読み込み時に `data/accounts/<accountId>/credentials.json` へ遅延コピーします。旧ファイルは復旧用として削除せず、既存 `storage-<accountId>.json` 参照も維持します。新規セッションの protocol storage は SQLite `protocol_kv` を使います。旧 `data/accounts/<accountId>/protocol.json` は初回アクセス時に一度だけ `protocol_kv` へ移行する移行元で、もう書き込みません。
 
-認証情報を別 PC へ引き継ぐ場合は通常の引継ぎ ZIP / VylineBackup へ混ぜず、専用の encrypted credential handoff を使用します。AES-256-GCM + PBKDF2-SHA256 で auth / refresh / channel / E2EE・device credential をまとめて暗号化し、passphrase は保存しません。詳細は [token-lifecycle.md](../analysis/token-lifecycle.md) を参照してください。
+認証情報を別 PC へ引き継ぐ場合は通常の引継ぎ ZIP / VylineBackup へ混ぜず、専用の encrypted credential handoff を使用します。AES-256-GCM + PBKDF2-SHA256 で auth / refresh / channel / E2EE・device credential をまとめて暗号化し、passphrase は保存しません。詳細は [token-lifecycle.md](../../docs-internal/analysis/token-lifecycle.md) を参照してください。
 
 ## セキュリティ上の注意
 

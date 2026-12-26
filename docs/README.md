@@ -94,10 +94,10 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 
 | 場所 | 内容 |
 | --- | --- |
-| [analysis/](./analysis/README.md) | 機能別の解析メモ |
+| [analysis/](../docs-internal/analysis/README.md) | 機能別の解析メモ |
 | [design/](./design/) | 設計メモと監査 |
-| [tasks/STATUS.md](./tasks/STATUS.md) / [PHASES.md](./tasks/PHASES.md) | 進捗ボードとフェーズの受け入れ条件 |
-| [tasks/](./tasks/) | 個別の計画と残作業 |
-| [sessions/](./sessions/) | 作業セッションの記録 |
-| [reports/](./reports/README.md) | `bun run vyline:delta` の出力先 |
+| [tasks/STATUS.md](../docs-internal/tasks/STATUS.md) / [PHASES.md](../docs-internal/tasks/PHASES.md) | 進捗ボードとフェーズの受け入れ条件 |
+| [tasks/](../docs-internal/tasks/) | 個別の計画と残作業 |
+| [sessions/](../docs-internal/sessions/) | 作業セッションの記録 |
+| [reports/](../docs-internal/reports/README.md) | `bun run vyline:delta` の出力先 |
 | [history/v0.5.0.md](./history/v0.5.0.md) | v0.5.0-beta からの移行メモ |
