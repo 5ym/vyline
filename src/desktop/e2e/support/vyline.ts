@@ -100,6 +100,11 @@ export async function startVyline() {
       const response = await fetch(`${lineUrl}/__fake/sent`);
       return (await response.json()) as string[];
     },
+    /** 相手に送った既読の数。 */
+    async readCount() {
+      const response = await fetch(`${lineUrl}/__fake/read`);
+      return ((await response.json()) as string[]).length;
+    },
     async stop() {
       await Promise.all([stop(server), stop(line)]);
       rmSync(dir, { recursive: true, force: true });

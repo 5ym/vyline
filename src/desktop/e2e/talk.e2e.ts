@@ -113,6 +113,10 @@ test("ログインからトーク・設定・再起動まで通しで使える",
     await vyline.receive("また届きました");
     await expect(messages.getByText("また届きました")).toBeVisible();
   });
+
+  await test.step("既読を送る設定を切っているので、一度も送っていない", async () => {
+    expect(await vyline.readCount()).toBe(0);
+  });
 });
 
 test("ほかのブラウザで開いても、サーバーに保存した設定が効く", async ({ page, context }) => {
@@ -129,6 +133,15 @@ test("ほかのブラウザで開いても、サーバーに保存した設定�
   await expect(page.getByRole("switch", { name: "吹き出しのしっぽ" })).not.toBeChecked();
   // 端末ごとの設定は、引き継がない
   await expect(page.getByRole("switch", { name: "コンパクト表示" })).not.toBeChecked();
+
+  // オンに戻すと、開いたトークの既読を 1 回だけ送る
+  await page.getByRole("button", { name: "既読", exact: true }).click();
+  await page.getByRole("switch", { name: "既読を送る" }).click();
+  await page.getByRole("button", { name: "チャットに戻る" }).click();
+  expect(await vyline.readCount()).toBe(0);
+  await page.getByRole("button", { name: PEER_NAME }).click();
+  await expect(messageList(page).getByText("また届きました")).toBeVisible();
+  await expect.poll(() => vyline.readCount()).toBe(1);
 });
 
 /** 開いているトークの本文。同じ文字が出る一覧のプレビューと分ける。 */
