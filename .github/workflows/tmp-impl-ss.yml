@@ -5,28 +5,11 @@ on:
 permissions:
   contents: read
 jobs:
-  red:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { old: 205cd99b6e84dc1ae1d32f0dca8c2e14e6c5bfb8, new: 8765a4716d6a4fb65fd17e7c567d1f59ccd0becf, files: src/backend/api/accountSettings.test.ts src/desktop/src/lib/store.preferences.test.ts }
-          - { old: 6943a140b6c16815ccf3550a2a6250641e4c486d, new: 3f29cb3f3f86371be404c703b1e52eeefebabcba, files: src/desktop/src/lib/createStore.test.ts }
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - uses: oven-sh/setup-bun@v2
-      - run: |
-          git checkout -q ${{ matrix.old }}
-          git checkout ${{ matrix.new }} -- ${{ matrix.files }}
-          bun install --frozen-lockfile
-          for f in ${{ matrix.files }}; do echo "== $f"; bun run test $f 2>&1 | grep -vE '^\{' || true; done
   upgrade:
     strategy:
       fail-fast: false
       matrix:
-        new: [8765a4716d6a4fb65fd17e7c567d1f59ccd0becf, 3f29cb3f3f86371be404c703b1e52eeefebabcba, 205cd99b6e84dc1ae1d32f0dca8c2e14e6c5bfb8]
+        new: [0d0adc7e4f83cc4bc5f681ae7e54cfd9c8c6a038, 100540032c4513e514f65ca8701dc6a38aca8ccf]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,25 +21,5 @@ jobs:
           (cd ../old && bun install --frozen-lockfile && bun run build) > old.log 2>&1 || (tail -20 old.log; exit 1)
           (cd ../new && bun install --frozen-lockfile && bun run build) > new.log 2>&1 || (tail -20 new.log; exit 1)
           cp -r src/desktop/e2e/. ../new/src/desktop/e2e/
-      - run: cd ../new && bunx playwright test -c src/desktop/e2e upgrade --workers=1 --reporter=list
+      - run: cd ../new && bunx playwright test -c src/desktop/e2e mig --workers=1 --reporter=list
         env: { OLD_BACKEND: "${{ github.workspace }}/../old/src/backend/index.ts" }
-  checks:
-    strategy:
-      fail-fast: false
-      matrix:
-        sha: [8765a4716d6a4fb65fd17e7c567d1f59ccd0becf, 3f29cb3f3f86371be404c703b1e52eeefebabcba, 0937fafd94c781b37f5d9c186d9fa8ae67a37f78]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "${{ matrix.sha }}" }
-      - uses: oven-sh/setup-bun@v2
-      - run: |
-          bun install --frozen-lockfile
-          run() { echo "== $*"; "$@" > out.log 2>&1; r=$?; grep -vE '^\{' out.log | tail -$n; echo "== exit $r: $*"; }
-          set +e; unset GITHUB_REF GITHUB_REF_NAME GITHUB_REF_TYPE
-          n=12
-          run bun audit
-          if grep -q '"db:generate"' package.json; then run bun run db:generate; git status --short; fi
-          for t in typecheck lint docs:lint docs:readme:check version:check check:deps test:tooling test build test:e2e; do run bun run $t; done
-          n=60
-          run bun run check:unused

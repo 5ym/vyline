@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+import { PEER_NAME } from "./support/people.js";
+import { startVyline } from "./support/vyline.js";
+test("前の版から更新", async ({ page, context, browser }) => {
+  test.setTimeout(120000);
+  const v = await startVyline("old");
+  const nav = async (p: any, n: string) => p.getByRole("button", { name: n, exact: true }).click();
+  await context.route((u) => u.origin !== v.url, (r) => r.abort());
+  await page.goto(v.url);
+  if (await page.getByRole("button", { name: "チャットを開く" }).waitFor({ timeout: 4000 }).then(() => true, () => false)) await nav(page, "チャットを開く");
+  await page.getByRole("button", { name: "トークン" }).click();
+  await page.getByPlaceholder("LINE authToken").fill("e2e-token");
+  await nav(page, "ログイン");
+  await page.getByLabel("上記の利用規約を読み").check();
+  await nav(page, "同意して利用を開始する");
+  for (let s = 1; s < 5; s++) {
+    await expect(page.getByText(`Vyline Setup · ${s}/5`)).toBeVisible();
+    await nav(page, "次へ");
+  }
+  await nav(page, "Vylineをはじめる");
+  await nav(page, "チャットを開く");
+  const row = page.getByRole("button", { name: PEER_NAME });
+  for (const label of [/ピン留め/, /ミュート/]) {
+    await row.click({ button: "right" });
+    await page.getByText(label).last().click();
+  }
+  await nav(page, "設定");
+  await nav(page, "既読");
+  await page.getByRole("switch", { name: "既読を送る" }).click();
+  await nav(page, "表示");
+  await page.getByRole("switch", { name: "吹き出しのしっぽ" }).click();
+  await page.getByRole("switch", { name: "コンパクト表示" }).click();
+  const posts: string[] = [];
+  await page.waitForTimeout(1000);
+  await v.swap("new");
+  page.on("request", (r) => { if (/preferences|chat-image|sendChatChecked/.test(r.url())) posts.push(`${r.method()} ${new URL(r.url()).pathname} ${r.postData()?.slice(0, 1500) ?? ""}`); });
+  await page.goto(v.url);
+  if (await page.getByRole("button", { name: "チャットを開く" }).waitFor({ timeout: 4000 }).then(() => true, () => false)) await nav(page, "チャットを開く");
+  await row.click();
+  await page.waitForTimeout(1500);
+  console.log("REQ", posts.join("\n"));
+  await nav(page, "設定"); await nav(page, "既読");
+  await expect(page.getByRole("switch", { name: "既読を送る" })).not.toBeChecked();
+  await nav(page, "表示");
+  await expect(page.getByRole("switch", { name: "吹き出しのしっぽ" })).not.toBeChecked();
+  await expect(page.getByRole("switch", { name: "コンパクト表示" })).toBeChecked();
+  const other = await browser.newContext({ locale: "ja-JP" });
+  const p2 = await other.newPage();
+  await p2.goto(v.url);
+  await p2.getByLabel("上記の利用規約を読み").check();
+  await nav(p2, "同意して利用を開始する");
+  await nav(p2, "チャットを開く");
+  await nav(p2, "設定"); await nav(p2, "既読");
+  await expect(p2.getByRole("switch", { name: "既読を送る" })).not.toBeChecked();
+  const path = posts[0]!.split(" ")[1]!.replace(/\/preferences.*/, "/preferences");
+  console.log("SERVER", await p2.evaluate(async (u) => (await fetch(u)).text(), path));
+  await v.swap("old");
+  await page.goto(v.url);
+  if (await page.getByRole("button", { name: "チャットを開く" }).waitFor({ timeout: 4000 }).then(() => true, () => false)) await nav(page, "チャットを開く");
+  await expect(row).toBeVisible();
+  await nav(page, "設定"); await nav(page, "既読");
+  await expect(page.getByRole("switch", { name: "既読を送る" })).not.toBeChecked();
+  await v.stop();
+});
