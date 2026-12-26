@@ -83,7 +83,7 @@ linejs 自体は [CHRLINE](https://github.com/DeachSword/CHRLINE)（Python）の
 
 ## 現在のステータス
 
-詳細ボード: **[docs/tasks/STATUS.md](docs/tasks/STATUS.md)** / 受け入れ条件: **[docs/tasks/PHASES.md](docs/tasks/PHASES.md)**
+詳細ボード: **[docs-internal/tasks/STATUS.md](docs-internal/tasks/STATUS.md)** / 受け入れ条件: **[docs-internal/tasks/PHASES.md](docs-internal/tasks/PHASES.md)**
 
 | Phase | 内容                                  | 状態        |
 | ----- | ------------------------------------- | ----------- |
@@ -97,7 +97,7 @@ linejs 自体は [CHRLINE](https://github.com/DeachSword/CHRLINE)（Python）の
 
 変更履歴は [CHANGELOG.md](CHANGELOG.md) を正本とし、ここには書かない。
 
-解析メモ索引: **[docs/analysis/README.md](docs/analysis/README.md)**  
+解析メモ索引: **[docs-internal/analysis/README.md](docs-internal/analysis/README.md)**  
 新規参入: **[docs/onboarding.md](docs/onboarding.md)** / 索引: **[docs/README.md](docs/README.md)**
 
 ---
@@ -387,7 +387,7 @@ bun run version:check                     # package / notes / changelog / README
 | [docs/tools/find-native-symbol.md](docs/tools/find-native-symbol.md)                     | Desktop 内シンボル検索                   |
 | [packages/protocol/src/dictionary/rpcMap.ts](packages/protocol/src/dictionary/rpcMap.ts) | RPC_DICTIONARY (検索ツール)              |
 | [packages/protocol/README.md](packages/protocol/README.md)                               | Vyline パッケージ                        |
-| [docs/analysis/README.md](docs/analysis/README.md)                                       | 機能別解析メモ索引                       |
+| [docs-internal/analysis/README.md](docs-internal/analysis/README.md)                                       | 機能別解析メモ索引                       |
 
 ## 編集哲学
 

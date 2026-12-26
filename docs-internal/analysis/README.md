@@ -9,11 +9,11 @@ agents は `bun run vyline:delta` のレポートが指す feature ごとに、�
 
 | Feature                  | メモファイル                                     | 既存の詳細                                           |
 | ------------------------ | ------------------------------------------------ | ---------------------------------------------------- |
-| login-qr                 | [login-qr.md](./login-qr.md)                     | [login-flow.md](../login-flow.md)                    |
-| login-email              | [login-email.md](./login-email.md)               | [login-flow.md](../login-flow.md)                    |
-| headers-transport        | [headers-transport.md](./headers-transport.md)   | [login-flow.md](../login-flow.md)                    |
+| login-qr                 | [login-qr.md](./login-qr.md)                     | [login-flow.md](../../docs/login-flow.md)                    |
+| login-email              | [login-email.md](./login-email.md)               | [login-flow.md](../../docs/login-flow.md)                    |
+| headers-transport        | [headers-transport.md](./headers-transport.md)   | [login-flow.md](../../docs/login-flow.md)                    |
 | dual-login / device slot | [dual-login-desktop.md](./dual-login-desktop.md) | `VYLINE_DEVICE`（既定 IOSIPAD）                      |
-| e2ee-keys                | [e2ee-keys.md](./e2ee-keys.md)                   | [login-flow.md](../login-flow.md)                    |
+| e2ee-keys                | [e2ee-keys.md](./e2ee-keys.md)                   | [login-flow.md](../../docs/login-flow.md)                    |
 | e2ee-send                | [e2ee-send.md](./e2ee-send.md)                   |                                                      |
 | e2ee-decrypt             | [e2ee-decrypt.md](./e2ee-decrypt.md)             |                                                      |
 | talk-send                | [talk-send.md](./talk-send.md)                   |                                                      |
@@ -32,8 +32,8 @@ agents は `bun run vyline:delta` のレポートが指す feature ごとに、�
 
 **ドキュメント索引**
 
-- 新規参入: [onboarding.md](../onboarding.md)
-- 貢献フロー: [CONTRIBUTING.md](../CONTRIBUTING.md)
-- RPC 辞書: [protocol/dictionary.md](../protocol/dictionary.md)
+- 新規参入: [onboarding.md](../../docs/onboarding.md)
+- 貢献フロー: [CONTRIBUTING.md](../../docs/CONTRIBUTING.md)
+- RPC 辞書: [protocol/dictionary.md](../../docs/protocol/dictionary.md)
 
-Desktop 差分ツール: [docs/tools/desktop-delta.md](../tools/desktop-delta.md)
+Desktop 差分ツール: [docs/tools/desktop-delta.md](../../docs/tools/desktop-delta.md)

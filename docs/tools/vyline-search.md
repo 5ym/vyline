@@ -156,7 +156,7 @@ data/
 bun run vyline:delta
 ```
 
-- **出力**: `docs/reports/desktop-delta-YYYYMMDD.md` + `.json`
+- **出力**: `docs-internal/reports/desktop-delta-YYYYMMDD.md` + `.json`
 - **用途**: 新しい LINE バージョンでの RPC 変更箇所の調査
 
 ## 関連リソース

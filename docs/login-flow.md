@@ -158,7 +158,7 @@ refresh response に新しい refresh token が含まれる場合は古い値を
 
 > **同時ログイン**: Vyline 既定は `IOSIPAD`（`VYLINE_DEVICE`）。  
 > `DESKTOPWIN` のままだと公式 LINE Desktop Windows と同じスロットを占有し、互いにキックする。  
-> 詳細: [docs/analysis/dual-login-desktop.md](./analysis/dual-login-desktop.md)
+> 詳細: [docs-internal/analysis/dual-login-desktop.md](../docs-internal/analysis/dual-login-desktop.md)
 
 ---
 

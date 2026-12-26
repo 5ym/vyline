@@ -2,7 +2,7 @@
 
 最終更新: 2026-11-03
 
-`editMessage` / `getMessageEditNotice` と、`mute` (`NOTIFICATION_DISABLED`) の現在の実装経路をまとめます。システム全体の層構造は[アーキテクチャ](../architecture.md)、API の一覧は[OpenAPI ガイド](../api/openapi.md)を参照してください。
+`editMessage` / `getMessageEditNotice` と、`mute` (`NOTIFICATION_DISABLED`) の現在の実装経路をまとめます。システム全体の層構造は[アーキテクチャ](../../docs/architecture.md)、API の一覧は[OpenAPI ガイド](../../docs/api/openapi.md)を参照してください。
 
 ---
 

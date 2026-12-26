@@ -5,7 +5,7 @@
 `bun run vyline:delta` は、インストール済み LINE Desktop の最新バージョンと、キャッシュされたプロファイルの差分をレポートします。
 
 - **スクリプト**: `packages/protocol/src/tools/reportDesktopDelta.ts`
-- **出力**: `docs/reports/desktop-delta-YYYYMMDD.md` と `.json`
+- **出力**: `docs-internal/reports/desktop-delta-YYYYMMDD.md` と `.json`
 
 ```powershell
 bun run vyline:delta
@@ -45,7 +45,7 @@ JSON レポート (`desktop-delta-YYYYMMDD.json`):
 
 1. LINE Desktop を最新版に更新
 2. `bun run vyline:delta` を実行
-3. `docs/reports/` 以下の差分レポートを確認
+3. `docs-internal/reports/` 以下の差分レポートを確認
 4. 不要な RPC または変更された API を `rpcMap.ts` に反映
 
 > **注意**: 解析結果（バイナリダンプなど）は含めず、差分レポートのみをコミット対象にします。

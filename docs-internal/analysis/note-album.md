@@ -112,4 +112,4 @@ upload 後は `x-obs-oid` を優先して写真作成 payload の `obsResourceId
 
 - [token-lifecycle.md](./token-lifecycle.md)
 - [dual-login-desktop.md](./dual-login-desktop.md)
-- [../protocol/dictionary.md](../protocol/dictionary.md)
+- [../protocol/dictionary.md](../../docs/protocol/dictionary.md)

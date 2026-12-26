@@ -80,7 +80,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "/acct/lp/lgn/sq/v1",
       ],
     },
-    analysisDocs: ["docs/login-flow.md", "docs/analysis/login-qr.md"],
+    analysisDocs: ["docs/login-flow.md", "docs-internal/analysis/login-qr.md"],
   },
 
   "login-email": {
@@ -109,7 +109,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "e2eeData",
       ],
     },
-    analysisDocs: ["docs/login-flow.md", "docs/analysis/login-email.md"],
+    analysisDocs: ["docs/login-flow.md", "docs-internal/analysis/login-email.md"],
   },
 
   "headers-transport": {
@@ -142,7 +142,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
     },
     analysisDocs: [
       "docs/login-flow.md",
-      "docs/analysis/headers-transport.md",
+      "docs-internal/analysis/headers-transport.md",
       "docs/tools/desktop-delta.md",
     ],
   },
@@ -169,7 +169,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "e2eeKeys",
       ],
     },
-    analysisDocs: ["docs/login-flow.md", "docs/analysis/e2ee-keys.md"],
+    analysisDocs: ["docs/login-flow.md", "docs-internal/analysis/e2ee-keys.md"],
   },
 
   "e2ee-send": {
@@ -195,7 +195,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
       ],
     },
     analysisDocs: [
-      "docs/analysis/e2ee-send.md",
+      "docs-internal/analysis/e2ee-send.md",
       "docs/login-flow.md",
       "source/desktop/recovered/src/native/sendMessage/README.md",
     ],
@@ -223,7 +223,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "BAD_DECRYPT",
       ],
     },
-    analysisDocs: ["docs/analysis/e2ee-decrypt.md", "docs/login-flow.md"],
+    analysisDocs: ["docs-internal/analysis/e2ee-decrypt.md", "docs/login-flow.md"],
   },
 
   "talk-send": {
@@ -242,7 +242,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
       binaries: ["LINE.exe"],
       searchStrings: ["sendMessage", "unsendMessage", "/S4", "TalkService", "markAsRead"],
     },
-    analysisDocs: ["docs/analysis/talk-send.md", "docs/login-flow.md"],
+    analysisDocs: ["docs-internal/analysis/talk-send.md", "docs/login-flow.md"],
   },
 
   "profile-self": {
@@ -267,7 +267,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "obs.line-apps.com",
       ],
     },
-    analysisDocs: ["docs/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
+    analysisDocs: ["docs-internal/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
   },
 
   "profile-contacts": {
@@ -291,7 +291,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "CONTACT_SETTING_DELETE",
       ],
     },
-    analysisDocs: ["docs/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
+    analysisDocs: ["docs-internal/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
   },
 
   "chat-admin": {
@@ -316,7 +316,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "obs.line-apps.com",
       ],
     },
-    analysisDocs: ["docs/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
+    analysisDocs: ["docs-internal/analysis/avatar-profile-api.md", "docs/protocol/dictionary.md"],
   },
 
   "sync-events": {
@@ -334,7 +334,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
       binaries: ["LINE.exe"],
       searchStrings: ["fetchMyEvents", "/SQ1", "sync", "long polling", "PushRecv"],
     },
-    analysisDocs: ["docs/analysis/sync-events.md"],
+    analysisDocs: ["docs-internal/analysis/sync-events.md"],
   },
 
   stickers: {
@@ -352,7 +352,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
       binaries: ["LINE.exe"],
       searchStrings: ["STICKER", "sendMessage", "stickerId", "packageId", "Shop"],
     },
-    analysisDocs: ["docs/analysis/stickers.md"],
+    analysisDocs: ["docs-internal/analysis/stickers.md"],
   },
 
   calls: {
@@ -372,7 +372,7 @@ export const MODULES_MAP: Record<FeatureId, FeatureModule> = {
         "mediaType",
       ],
     },
-    analysisDocs: ["docs/analysis/calls.md"],
+    analysisDocs: ["docs-internal/analysis/calls.md"],
   },
 };
 

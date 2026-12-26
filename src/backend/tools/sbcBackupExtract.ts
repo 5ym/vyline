@@ -7,7 +7,7 @@
  *   bun run vyline:sbc-extract -- --account main --pin 123456
  *   bun run vyline:sbc-extract -- --account main --password "xxx" --save-keys
  *
- * フロー (docs/analysis/sbc-key-restore.md 参照):
+ * フロー (docs-internal/analysis/sbc-key-restore.md 参照):
  *   1. getE2EEKeyBackupCertificates → OBS から証明書 PEM 取得
  *   2. getE2EEKeyBackupInfo         → バックアップ存在確認
  *   3. RestoreClaim.createFromPin   → restoreE2EEKeyBackup (/EKBS4)

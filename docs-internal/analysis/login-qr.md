@@ -9,4 +9,4 @@ Desktop 更新時に確認するポイント:
 - QR の systemName / modelName (PC ホスト名・WMI Model)
 
 Vyline: `patchLogin.ts`, `pcIdentity.ts`, `VylineClient.ts`  
-詳細フロー: [docs/login-flow.md](../login-flow.md)
+詳細フロー: [docs/login-flow.md](../../docs/login-flow.md)

@@ -5,8 +5,8 @@
  *   bun run delta
  *
  * 出力:
- *   docs/reports/desktop-delta-YYYYMMDD.md
- *   docs/reports/desktop-delta-YYYYMMDD.json
+ *   docs-internal/reports/desktop-delta-YYYYMMDD.md
+ *   docs-internal/reports/desktop-delta-YYYYMMDD.json
  */
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -297,8 +297,12 @@ function renderMarkdown(report: DesktopDeltaReport): string {
     if (m.analysisDocs.length) {
       lines.push("**Analysis docs**");
       for (const d of m.analysisDocs) {
-        // docs/reports/ → docs/... は ../ 相対
-        const rel = d.startsWith("docs/") ? `../${d.slice("docs/".length)}` : d;
+        // docs-internal/reports/ → docs-internal/... は ../ 相対、docs/... は ../../ 相対
+        const rel = d.startsWith("docs-internal/")
+          ? `../${d.slice("docs-internal/".length)}`
+          : d.startsWith("docs/")
+            ? `../../${d}`
+            : d;
         lines.push(`- [${d}](${rel})`);
       }
       lines.push("");
@@ -316,7 +320,7 @@ function renderMarkdown(report: DesktopDeltaReport): string {
   lines.push("1. 上記モジュールを優先度順に確認する");
   lines.push("2. LINE.exe から searchStrings を strings / メモリダンプで探す");
   lines.push(
-    "3. 差分があれば vyline モノレポの `docs/analysis/<feature>.md` にメモし、対応ソースを直す",
+    "3. 差分があれば vyline モノレポの `docs-internal/analysis/<feature>.md` にメモし、対応ソースを直す",
   );
   lines.push("4. 必要なら VylineUpdater.refresh() または `POST /debug/vyline/refresh`");
   lines.push(`5. CDN: ${report.cdnUpdateInfoUrl}`);
@@ -330,7 +334,7 @@ function renderMarkdown(report: DesktopDeltaReport): string {
 
 function writeReports(report: DesktopDeltaReport): { md: string; json: string } {
   const stamp = yyyymmdd();
-  const reportsDir = join(REPO_ROOT, "docs", "reports");
+  const reportsDir = join(REPO_ROOT, "docs-internal", "reports");
   mkdirSync(reportsDir, { recursive: true });
 
   const mdPath = join(reportsDir, `desktop-delta-${stamp}.md`);

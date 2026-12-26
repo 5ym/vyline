@@ -24,9 +24,9 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 | Performance | `docs/performance.md` | ベンチマーク条件と結果を併記 |
 | 配布 / 更新 | `docs/distribution.md`, `docs/user-guide/update.md` | 配布者向けと利用者向けを分離 |
 | Self-host | `docs/selfhosting.md`, `docs/deployment/docker.md` | 運用と Docker 手順 |
-| 調査履歴 | `docs/analysis/` | 現在仕様の正本にはしない |
-| 進捗 / 計画 | `docs/tasks/STATUS.md`, `docs/tasks/PHASES.md`, `docs/tasks/` | 実装済み断言の根拠にはしない |
-| セッション記録 | `docs/sessions/`, `docs/reports/` | 歴史記録／現在仕様と区別する |
+| 調査履歴 | `docs-internal/analysis/` | 現在仕様の正本にはしない |
+| 進捗 / 計画 | `docs-internal/tasks/STATUS.md`, `docs-internal/tasks/PHASES.md`, `docs-internal/tasks/` | 実装済み断言の根拠にはしない |
+| セッション記録 | `docs-internal/sessions/`, `docs-internal/reports/` | 歴史記録／現在仕様と区別する |
 | 新規文書の形式 | `docs/DOCS_FORMAT.md`, `docs/templates/` | 既存文書の機械的な全面変換はしない |
 
 ## フォルダの役割
