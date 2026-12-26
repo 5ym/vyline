@@ -1,0 +1,56 @@
+name: tmp-ipad-qr
+on:
+  push:
+    branches: [tmp/ipad-qr-1.2.5]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run package:windows:portable
+      - name: Hash
+        shell: pwsh
+        run: |
+          bun --version
+          $exe = Get-Item dist/windows/Vyline-portable-*.exe
+          $exe | Format-List Name, Length
+          $exe.VersionInfo | Format-List
+          (Get-FileHash $exe -Algorithm SHA256).Hash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vyline-ipad-qr-windows
+          if-no-files-found: error
+          path: dist/windows/Vyline-portable-*.exe
+      - name: Smoke test (no LINE account)
+        shell: pwsh
+        run: |
+          $env:APPDATA = "$env:RUNNER_TEMP\appdata"
+          New-Item -ItemType Directory -Force $env:APPDATA | Out-Null
+          $exe = (Get-Item dist/windows/Vyline-portable-*.exe).FullName
+          $p = Start-Process $exe -PassThru
+          $ok = $false
+          foreach ($i in 1..40) {
+            try { if ((Invoke-WebRequest http://127.0.0.1:18765/healthz -TimeoutSec 2).StatusCode -eq 200) { $ok = $true; break } } catch {}
+            Start-Sleep 1
+          }
+          Get-ChildItem -Recurse $env:APPDATA | Select-Object -ExpandProperty FullName
+          if (-not $ok) { Get-Content "$env:APPDATA\Vyline\data\logs\backend.log"; throw "backend not ready" }
+          (Invoke-WebRequest http://127.0.0.1:18765/healthz).Content
+          if ((Invoke-WebRequest http://127.0.0.1:18765/).Content -notmatch '/assets/') { throw "no web assets" }
+          Stop-Process -Id $p.Id -Force
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - if: always()
+        run: bun run typecheck
+      - if: always()
+        run: bun run lint
+      - if: always()
+        run: bun run test
