@@ -5,8 +5,8 @@
  * (Curve25519 の鍵検証、SHA256 派生、XOR、keychain の AES-256-CBC 復号) を
  * Vyline 自身のコードとして持つ。アルゴリズムは標準的な暗号プリミティブの
  * 組み合わせであり、LINE 固有の秘密ではない
- * (vyline モノレポ docs/analysis/e2ee-decrypt-journey.md 参照:
- *  https://github.com/vyline-dev/vyline/blob/main/docs/analysis/e2ee-decrypt-journey.md )。
+ * (vyline モノレポ docs-internal/analysis/e2ee-decrypt-journey.md 参照:
+ *  https://github.com/vyline-dev/vyline/blob/main/docs-internal/analysis/e2ee-decrypt-journey.md )。
  */
 
 import { createDecipheriv, createHash } from "node:crypto";

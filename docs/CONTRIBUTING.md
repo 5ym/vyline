@@ -114,7 +114,7 @@ src/backend/api/line.ts             # HTTP のみ
 
 - `src/dictionary/rpcMap.ts`
 - `src/modules.map.ts`
-- 必要なら `docs/analysis/<feature>.md`
+- 必要なら `docs-internal/analysis/<feature>.md`
 
 ### 6. 検証
 

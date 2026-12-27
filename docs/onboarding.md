@@ -25,7 +25,7 @@
 3. [architecture.md](./architecture.md) — 層と依存方向
 4. [CONTRIBUTING.md](./CONTRIBUTING.md) — 機能追加フロー
 5. [protocol/dictionary.md](./protocol/dictionary.md) — RPC の探し方
-6. 関心中の機能なら `docs/analysis/` の該当メモ
+6. 関心中の機能なら `docs-internal/analysis/` の該当メモ
 
 ---
 

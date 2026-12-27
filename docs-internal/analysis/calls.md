@@ -74,6 +74,6 @@ bun run vyline:call-test -- --account main --to uXXXXXXXX --tone
 
 ## 関連
 
-- [protocol/dictionary.md](../protocol/dictionary.md) — `acquireCallRoute`
+- [protocol/dictionary.md](../../docs/protocol/dictionary.md) — `acquireCallRoute`
 - `Vyline/backend/src/call/allowlist.ts`
 - `Vyline/packages/protocol/stack/client/features/call/`

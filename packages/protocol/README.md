@@ -5,7 +5,7 @@ Vyline の LINE プロトコルパッケージ。identity / E2EE を追従しつ
 - **既定**: `IOSIPAD`（公式 `DESKTOPWIN` と同時ログイン可）
 - **オプトイン**: `VYLINE_DEVICE=DESKTOPWIN` で Desktop 関数レベル完全エミュ（公式を蹴る）
 
-同時ログイン調査: [docs/analysis/dual-login-desktop.md](https://github.com/vyline-dev/vyline/blob/main/docs/analysis/dual-login-desktop.md)
+同時ログイン調査: [docs-internal/analysis/dual-login-desktop.md](https://github.com/vyline-dev/vyline/blob/main/docs-internal/analysis/dual-login-desktop.md)
 
 ---
 
@@ -146,7 +146,7 @@ Host: legy-jp.line-apps.com
 
 4. **RPC パスが変わった**
    - `LINE.exe` で strings 検索 → `patchTransport.ts` / `patchLogin.ts` を更新
-   - 結果を `docs/analysis/<feature>.md` に記録する
+   - 結果を `docs-internal/analysis/<feature>.md` に記録する
 
 ---
 

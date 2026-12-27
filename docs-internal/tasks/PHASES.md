@@ -1,6 +1,6 @@
 # PHASES — フェーズ詳細
 
-> **注記（2026-12-18）:** この文書は 2026-09-20 時点の記録であり、現況ではありません。現行安定版は 1.2.3 で、OpenChat Beta は 1.2.1・1.2.2 で出荷済みです。現在の仕様の正本ではなく、歴史記録として残しています。現況は [CHANGELOG](../../CHANGELOG.md) と [リリース履歴](../history/releases.md) を参照してください。
+> **注記（2026-12-18）:** この文書は 2026-09-20 時点の記録であり、現況ではありません。現行安定版は 1.2.3 で、OpenChat Beta は 1.2.1・1.2.2 で出荷済みです。現在の仕様の正本ではなく、歴史記録として残しています。現況は [CHANGELOG](../../CHANGELOG.md) と [リリース履歴](../../docs/history/releases.md) を参照してください。
 
 最終更新: 2026-09-20
 進捗ボード: [STATUS.md](./STATUS.md)
@@ -18,7 +18,7 @@
 ### 受け入れ条件
 
 - [x] `AGENTS.md` にスタック・セットアップ・哲学がある
-- [x] `docs/tasks/` と `docs/analysis/` が存在する
+- [x] `docs-internal/tasks/` と `docs-internal/analysis/` が存在する
 - [x] 秘密情報の gitignore 方針が明記されている
 
 ### 関連パス
@@ -71,15 +71,15 @@
 
 ### 受け入れ条件
 
-- [x] `docs/tasks/STATUS.md` / `PHASES.md` がある
-- [x] `docs/analysis/` に E2EE 旅程と Desktop 解析手法がある
+- [x] `docs-internal/tasks/STATUS.md` / `PHASES.md` がある
+- [x] `docs-internal/analysis/` に E2EE 旅程と Desktop 解析手法がある
 - [x] `AGENTS.md` / `README.md` から docs へ辿れる
 - [x] 報告は Official Account broadcast のみ、と明記
 
 ### 関連パス
 
-- `docs/tasks/*`
-- `docs/analysis/*`
+- `docs-internal/tasks/*`
+- `docs-internal/analysis/*`
 - `AGENTS.md`
 - `README.md`
 
@@ -113,7 +113,7 @@ LINE Desktop の identity / バージョン /（可能な範囲で）E2EE 鍵を
 ### 関連
 
 - [desktop-reverse-methods.md](../analysis/desktop-reverse-methods.md)
-- [login-flow.md](../login-flow.md)
+- [login-flow.md](../../docs/login-flow.md)
 
 ---
 

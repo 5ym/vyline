@@ -37,7 +37,7 @@
 - `/LKBS4` `/EKBS4` `/KBCS` の呼び出しゼロ、`gateway.icloud.com` CONNECT 25+ 回
 - → **iOS のトーク履歴バックアップは iCloud 保存であり第三者クライアントからは参照不可**と確定
 - 当アカウントの LKBS4 は `NO_BACKUP`（`lkbsProbe` CLI で確認）
-- 記録: `docs/analysis/sbc-key-restore.md`
+- 記録: `docs-internal/analysis/sbc-key-restore.md`
 
 ### 3. Desktop 引き継ぎの強化（既存方式を変えずに PR 化）
 
@@ -94,4 +94,4 @@
 | `Vyline/backend/src/service/restoreDesktop.ts` | SBC + desktop 鍵の統合 import |
 | `Vyline/backend/src/tools/sbcBackupExtract.ts` / `lkbsProbe.ts` | SBC 抽出・LKBS4 診断 CLI |
 | `Vyline/packages/protocol/.github/workflows/ci.yml` | CI（sibling ref 解決ステップ追加済み） |
-| `docs/analysis/sbc-key-restore.md` | 実機検証・HAR 解析の記録（174 行） |
+| `docs-internal/analysis/sbc-key-restore.md` | 実機検証・HAR 解析の記録（174 行） |

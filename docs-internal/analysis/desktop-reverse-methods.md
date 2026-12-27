@@ -133,7 +133,7 @@ Updater: `Vyline/packages/protocol/src/updater/VylineUpdater.ts`（更新検知�
 | -------------------- | -------------------------------------------- | -------------- |
 | E2EE 自己鍵 dump     | `Vyline/backend/data/desktop-e2ee-keys.json` | **禁止**       |
 | その他 data          | `Vyline/backend/data/`                       | **禁止**       |
-| 解析メモ（秘密なし） | `docs/analysis/`                             | 可             |
+| 解析メモ（秘密なし） | `docs-internal/analysis/`                             | 可             |
 | research 生データ    | `/research/`                                 | gitignore 済み |
 
 `.gitignore` 関連エントリ例:
@@ -161,5 +161,5 @@ Updater: `Vyline/packages/protocol/src/updater/VylineUpdater.ts`（更新検知�
 ## 参照
 
 - [e2ee-decrypt-journey.md](./e2ee-decrypt-journey.md)
-- [../login-flow.md](../login-flow.md)
+- [../login-flow.md](../../docs/login-flow.md)
 - `Vyline/packages/protocol/src/desktop/*`

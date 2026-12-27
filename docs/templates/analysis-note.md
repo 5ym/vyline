@@ -49,4 +49,4 @@
 
 ## 関連ドキュメント
 
-- [解析メモ索引](../analysis/README.md)
+- [解析メモ索引](../../docs-internal/analysis/README.md)

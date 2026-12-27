@@ -9,4 +9,4 @@
 - `/LF1` keychain、fid12 = PC モデル名
 
 Vyline: `patchLogin.ts`, `patchTransport.ts`  
-詳細: [docs/login-flow.md](../login-flow.md)
+詳細: [docs/login-flow.md](../../docs/login-flow.md)

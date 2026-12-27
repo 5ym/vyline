@@ -1,6 +1,6 @@
 # Vyline タスク状況ボード
 
-> **注記（2026-12-18）:** この文書は 2026-09-20 時点の記録であり、現況ではありません。現行安定版は 1.2.3 で、OpenChat Beta は 1.2.1・1.2.2 で出荷済みです。現在の仕様の正本ではなく、歴史記録として残しています。現況は [CHANGELOG](../../CHANGELOG.md) と [リリース履歴](../history/releases.md) を参照してください。
+> **注記（2026-12-18）:** この文書は 2026-09-20 時点の記録であり、現況ではありません。現行安定版は 1.2.3 で、OpenChat Beta は 1.2.1・1.2.2 で出荷済みです。現在の仕様の正本ではなく、歴史記録として残しています。現況は [CHANGELOG](../../CHANGELOG.md) と [リリース履歴](../../docs/history/releases.md) を参照してください。
 
 最終更新: 2026-09-20
 規則: **git push/commit しない** / **連絡先へ勝手送信しない**
@@ -186,9 +186,9 @@ desktop (React + Vite) ──HTTP──► backend (Hono on Bun)
 
 | リンク                                              | 用途                     |
 | --------------------------------------------------- | ------------------------ |
-| [docs/README.md](../README.md)                      | 索引                     |
-| [onboarding.md](../onboarding.md)                   | 新規参入                 |
-| [CONTRIBUTING.md](../CONTRIBUTING.md)               | 機能追加フロー           |
-| [protocol/dictionary.md](../protocol/dictionary.md) | RPC 辞書                 |
-| [architecture.md](../architecture.md)               | 層構造・lineService 接点 |
-| [tools/](../tools/)                                 | Vyline-Search 検索ツール |
+| [docs/README.md](../../docs/README.md)                      | 索引                     |
+| [onboarding.md](../../docs/onboarding.md)                   | 新規参入                 |
+| [CONTRIBUTING.md](../../docs/CONTRIBUTING.md)               | 機能追加フロー           |
+| [protocol/dictionary.md](../../docs/protocol/dictionary.md) | RPC 辞書                 |
+| [architecture.md](../../docs/architecture.md)               | 層構造・lineService 接点 |
+| [tools/](../../docs/tools/)                                 | Vyline-Search 検索ツール |

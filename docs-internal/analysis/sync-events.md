@@ -63,8 +63,8 @@ HTTP/2 の `/PUSH/1/subs` エンドポイントでサーバーから即座にイ
 ## 4. Desktop 差分
 
 - `bun run vyline:delta` (`reportDesktopDelta.ts`) で Desktop LINE の更新を検出
-- 出力: `docs/reports/desktop-delta-YYYYMMDD.md`
-- 関連: [docs/tools/vyline-search.md](../tools/vyline-search.md)
+- 出力: `docs-internal/reports/desktop-delta-YYYYMMDD.md`
+- 関連: [docs/tools/vyline-search.md](../../docs/tools/vyline-search.md)
 
 ## 5. 参考箇所
 

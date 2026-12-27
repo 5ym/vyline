@@ -56,7 +56,7 @@ OpenAPI 仕様: `GET /openapi.json`（Swagger UI: `GET /docs`）
   現状の UI は `sender + chatId + 30 秒窓` で連続 IMAGE をグルーピングするフォールバック実装。
 - `relatedMessageId` / `messageRelationType` は E2EE 経路の `sendMessage` では付与されるが、
   reqseq 経路ではサーバ生成のため存在しない。詳細は
-  `docs/analysis/multi-image-send-handoff.md` を参照。
+  `docs-internal/analysis/multi-image-send-handoff.md` を参照。
 
 ## テスト
 

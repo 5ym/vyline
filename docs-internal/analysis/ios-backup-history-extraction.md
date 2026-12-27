@@ -2,7 +2,7 @@
 
 最終更新: 2026-11-03
 
-> この文書は抽出方式の調査記録です。2026-08 時点の「未実装」「今後の計画」は当時の記録で、現行状態ではありません。現在の導入方法と制限は [利用ガイド](../user-guide/ios-backup-restore.md) を参照してください。
+> この文書は抽出方式の調査記録です。2026-08 時点の「未実装」「今後の計画」は当時の記録で、現行状態ではありません。現在の導入方法と制限は [利用ガイド](../../docs/user-guide/ios-backup-restore.md) を参照してください。
 
 ## 現行の実装状況（2026-11-03）
 
@@ -192,8 +192,8 @@
 ### Phase 4: ドキュメント整備
 
 - [x] `docs/user-guide/ios-backup-restore.md` — ユーザー向け手順書
-- [x] `docs/analysis/ios-backup-history-extraction.md` — 技術解説
-- [x] `docs/README.md` と `docs/analysis/README.md` の索引更新
+- [x] `docs-internal/analysis/ios-backup-history-extraction.md` — 技術解説
+- [x] `docs/README.md` と `docs-internal/analysis/README.md` の索引更新
 - [ ] `CHANGELOG.md` エントリ追加
 
 ---
@@ -226,8 +226,8 @@ Vyline/packages/protocol/src/tools/dumpDesktopHistory.ts
 Vyline/packages/protocol/src/tools/decryptDesktopEdb.ts
 Vyline/backend/src/tools/sbcBackupExtract.ts
 Vyline/backend/src/tools/lkbsProbe.ts
-docs/analysis/sbc-key-restore.md
-docs/analysis/edb-decrypt.md
+docs-internal/analysis/sbc-key-restore.md
+docs-internal/analysis/edb-decrypt.md
 ```
 
 ### B. 現行 Python ツール（参考・後で削除）
@@ -249,7 +249,7 @@ Vyline/apps/desktop/src/components/settings-sections.tsx
 Vyline/apps/desktop/src/components/IosBackupWizard.tsx
 Vyline/apps/desktop/src/api/client.ts
 docs/user-guide/ios-backup-restore.md
-docs/analysis/ios-backup-history-extraction.md
+docs-internal/analysis/ios-backup-history-extraction.md
 ```
 
 ---
@@ -275,5 +275,5 @@ docs/analysis/ios-backup-history-extraction.md
 
 ---
 
-> このドキュメントは `docs/analysis/ios-backup-history-extraction.md` として保存されます。  
-> 索引 `docs/analysis/README.md` にもリンクを追加予定です。
+> このドキュメントは `docs-internal/analysis/ios-backup-history-extraction.md` として保存されます。  
+> 索引 `docs-internal/analysis/README.md` にもリンクを追加予定です。
